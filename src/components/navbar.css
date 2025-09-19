@@ -1,0 +1,91 @@
+
+
+.Logo {
+  font-size: 2.4rem;
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-weight: 800;
+  letter-spacing: 0px;
+  color: #222;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, #0ea5e9, #2563eb);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+.navbar-container {
+  background: transparent !important;
+  margin: 0;
+  padding: 0 2rem;
+  border: none;
+  box-sizing: border-box;
+}
+
+.Logo.dark {
+  color: #fff;
+}
+
+.darkMode {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: 18px;
+  background: transparent;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  position: relative;
+  right: 0;
+}
+
+.darkMode:hover .switch {
+  transform: translateY(-1px);
+}
+
+.switch {
+  width: 56px;
+  height: 28px;
+  background: #e0e0e0;
+  border-radius: 14px;
+  position: relative;
+  transition: all 0.3s ease;
+  margin-right: 1rem;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.1),
+              0 0 10px rgba(255,255,255,0.1);
+  cursor: pointer;
+  border: 2px solid rgba(255,255,255,0.1);
+}
+
+.switch .mode {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  background: linear-gradient(145deg, #ffffff, #f0f0f0);
+  border-radius: 50%;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2),
+              inset 0 -1px 2px rgba(0,0,0,0.1);
+}
+
+.switch:hover .mode {
+  transform: scale(1.1);
+}
+
+.switch.dark {
+  background: #333;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.2),
+              0 0 10px rgba(255,255,255,0.05);
+  border: 2px solid rgba(255,255,255,0.05);
+}
+
+.switch.dark .mode {
+  left: 30px;
+  background: linear-gradient(145deg, #ffdb4d, #ffd700);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2),
+              0 0 15px rgba(255, 215, 0, 0.3);
+}

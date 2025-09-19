@@ -1,0 +1,43 @@
+.language-selector {
+  position: relative;
+  width: 200px;
+}
+
+.language-select {
+  width: 100%;
+  padding: 8px 35px 8px 12px;
+  font-size: 14px;
+  border: 1px solid rgba(0,0,0,0.1);
+  border-radius: 8px;
+  background: #ffffff;
+  color: #333;
+  cursor: pointer;
+  appearance: none;
+  transition: all 0.3s ease;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.language-selector.dark .language-select {
+  background: #333;
+  color: #fff;
+  border-color: rgba(255,255,255,0.05);
+}
+
+.language-select:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.selected-language {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  font-size: 16px;
+}
+
+.language-select option {
+  padding: 8px;
+  font-size: 14px;
+}
