@@ -1,3 +1,26 @@
+@media (max-width: 768px) {
+  .code-header {
+    padding: 8px 12px;
+  }
+
+  .file-name {
+    font-size: 13px;
+  }
+
+  .run-btn {
+    padding: 4px 12px;
+    font-size: 13px;
+  }
+
+  .cm-editor .cm-content {
+    font-size: 13px !important;
+  }
+
+  .cm-gutters {
+    font-size: 11px !important;
+  }
+}
+
 .code-input-container {
   display: flex;
   flex-direction: column;
@@ -5,10 +28,66 @@
   border-radius: 8px;
   transition: all 0.3s ease;
   height: 100%;
+  max-height: calc(100vh - 40px); /* Prevent growing beyond viewport height */
   border: 1px solid rgba(0,0,0,0.1);
-  overflow: auto;
+  overflow: hidden;
   color: #333;
   flex: 1;
+  position: relative;
+}
+
+.editor-wrapper {
+  flex: 1;
+  height: calc(100% - 48px); /* Subtract header height */
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* CodeMirror specific styles */
+.cm-editor {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  height: 100% !important;
+  width: 100% !important;
+  font-family: 'Fira Code', monospace !important;
+}
+
+.cm-scroller {
+  height: 100% !important;
+  overflow-y: auto !important;
+  overflow-x: auto !important;
+}
+
+/* Ensure content doesn't cause container to grow */
+.cm-content {
+  min-height: 100% !important;
+}
+
+.cm-editor .cm-content {
+  font-family: 'Fira Code', monospace !important;
+}
+
+.cm-line {
+  padding: 0 8px !important;
+}
+
+.dark .cm-editor {
+  background: #1e1e1e !important;
+}
+
+.cm-gutters {
+  border-right: 1px solid rgba(0,0,0,0.1) !important;
+  background: rgba(0,0,0,0.03) !important;
+}
+
+.dark .cm-gutters {
+  border-right: 1px solid rgba(255,255,255,0.1) !important;
+  background: rgba(255,255,255,0.03) !important;
 }
 
 .code-input-container.dark {
@@ -140,10 +219,72 @@
 
 .editor-wrapper {
   display: flex;
-  flex-grow: 1;
+  flex: 1;
   position: relative;
-  overflow: auto;
-  min-height: 0;
+  overflow: hidden;
+  background: inherit;
+  height: calc(100% - 50px); /* Subtracting header height */
+}
+
+.line-numbers {
+  padding: 12px 8px;
+  background: rgba(0, 0, 0, 0.03);
+  color: #999;
+  font-family: 'Fira Code', monospace;
+  font-size: 14px;
+  text-align: right;
+  user-select: none;
+  overflow: hidden;
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 45px;
+}
+
+.dark .line-numbers {
+  background: rgba(255, 255, 255, 0.03);
+  color: #666;
+}
+
+.line-number {
+  padding: 0 8px;
+  height: 1.5em;
+}
+
+.code-textarea {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  background: transparent;
+  font-family: 'Fira Code', monospace;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #333;
+  resize: none;
+  outline: none;
+  overflow-y: scroll;
+  white-space: pre;
+  height: 100%;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.2) transparent;
+  position: absolute;
+  top: 0;
+  left: 45px; /* Width of line numbers */
+  right: 0;
+  bottom: 0;
+}
+
+.dark .code-textarea {
+  color: #fff;
+}
+
+.code-textarea::placeholder {
+  color: #999;
+}
+
+.dark .code-textarea::placeholder {
+  color: #666;
 }
 
 .line-numbers {

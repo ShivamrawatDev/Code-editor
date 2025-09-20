@@ -14,15 +14,114 @@ html, body {
 #root {
 	height: 100%;
 }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100vh;
+  overflow: hidden;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  left: 0;
+}
 
 .app-container {
-	margin: 0;
-	padding: 0;
-	border: none;
-	background: transparent;
-	box-sizing: border-box;
-	height: 100%;
-	display: flex;
-	flex-direction: column;
-	overflow: hidden;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-container.dark {
+  background: #1a1a1a;
+  color: #fff;
+}
+
+.app-container:not(.dark) {
+  background: #fff;
+  color: #222;
+}
+
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 1rem;
+  max-width: 1800px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.language-selector-wrapper {
+  padding: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.editor-layout {
+  display: grid;
+  gap: 1rem;
+  flex: 1;
+  min-height: 0;
+  padding: 0.75rem;
+  overflow: hidden;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  height: calc(100vh - 120px);
+}
+
+/* Responsive styles */
+@media (max-width: 1400px) {
+  .main-content {
+    padding: 0.75rem;
+  }
+
+  .editor-layout {
+    grid-template-columns: minmax(0, 1fr) 350px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .main-content {
+    padding: 0.5rem;
+  }
+
+  .editor-layout {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 0.75rem;
+  }
+}
+
+/* Stack vertically on tablets and mobile */
+@media (max-width: 768px) {
+  .main-content {
+    padding: 0.5rem;
+  }
+
+  .editor-layout {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+
+  .language-selector-wrapper {
+    padding: 0.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-content {
+    padding: 0.25rem;
+  }
+
+  .editor-layout {
+    gap: 0.5rem;
+    padding: 0.5rem;
+  }
+
+  .language-selector-wrapper {
+    padding: 0.25rem;
+  }
 }

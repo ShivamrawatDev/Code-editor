@@ -1,3 +1,17 @@
+@media (max-width: 768px) {
+  .language-selector {
+    width: 100%;
+    max-width: 200px;
+  }
+}
+
+@media (max-width: 480px) {
+  .language-select {
+    font-size: 13px;
+    padding: 6px 30px 6px 10px;
+  }
+}
+
 .language-selector {
   position: relative;
   width: 200px;
@@ -7,7 +21,7 @@
   width: 100%;
   padding: 8px 35px 8px 12px;
   font-size: 14px;
-  border: 1px solid rgba(0,0,0,0.1);
+  border: 1px solid rgba(0,0,0,0.05);
   border-radius: 8px;
   background: #ffffff;
   color: #333;
@@ -15,6 +29,7 @@
   appearance: none;
   transition: all 0.3s ease;
   font-family: 'JetBrains Mono', monospace;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
 }
 
 .language-selector.dark .language-select {

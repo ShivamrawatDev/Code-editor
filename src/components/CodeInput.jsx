@@ -1,15 +1,18 @@
 import React from 'react';
+import CodeMirror from '@uiw/react-codemirror';
+import { javascript } from '@codemirror/lang-javascript';
+import { python } from '@codemirror/lang-python';
 import './CodeInput.css';
 
 const CodeInput = ({ code, setCode, isDark, language, onRun }) => {
-  const handleKeyDown = (e) => {
-    if (e.key === 'Tab') {
-      e.preventDefault();
-      const start = e.target.selectionStart;
-      const end = e.target.selectionEnd;
-      const value = e.target.value;
-      e.target.value = value.substring(0, start) + '    ' + value.substring(end);
-      e.target.selectionStart = e.target.selectionEnd = start + 4;
+  const getLanguageExtension = () => {
+    switch (language) {
+      case 'javascript':
+        return javascript({ jsx: true });
+      case 'python':
+        return python();
+      default:
+        return javascript();
     }
   };
 
@@ -24,18 +27,38 @@ const CodeInput = ({ code, setCode, isDark, language, onRun }) => {
         </div>
       </div>
       <div className="editor-wrapper">
-        <div className="line-numbers">
-          {code.split('\n').map((_, i) => (
-            <div key={i} className="line-number">{i + 1}</div>
-          ))}
-        </div>
-        <textarea
+        <CodeMirror
           value={code}
-          onChange={(e) => setCode(e.target.value)}
-          onKeyDown={handleKeyDown}
-          className="code-textarea"
-          spellCheck="false"
-          placeholder={`Write your ${language} code here...`}
+          theme={isDark ? 'dark' : 'light'}
+          extensions={[getLanguageExtension()]}
+          onChange={(value) => setCode(value)}
+          style={{ height: '100%' }}
+          basicSetup={{
+            lineNumbers: true,
+            highlightActiveLineGutter: true,
+            highlightSpecialChars: true,
+            history: true,
+            foldGutter: true,
+            drawSelection: true,
+            dropCursor: true,
+            allowMultipleSelections: true,
+            indentOnInput: true,
+            syntaxHighlighting: true,
+            bracketMatching: true,
+            closeBrackets: true,
+            autocompletion: true,
+            rectangularSelection: true,
+            crosshairCursor: true,
+            highlightActiveLine: true,
+            highlightSelectionMatches: true,
+            closeBracketsKeymap: true,
+            defaultKeymap: true,
+            searchKeymap: true,
+            historyKeymap: true,
+            foldKeymap: true,
+            completionKeymap: true,
+            lintKeymap: true,
+          }}
         />
       </div>
     </div>
